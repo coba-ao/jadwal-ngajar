@@ -622,9 +622,13 @@ const RUTIN=[
   {bimbel:'Brainup',kelas:'Brainup — Kelas Intan',hari:2,jamMulai:'19:00',jamSelesai:'20:30',tempat:'Offline',biaya:'120000'},
   {bimbel:'Brainup',kelas:'Brainup — Kelas Feby',hari:3,jamMulai:'19:00',jamSelesai:'20:30',tempat:'Offline',biaya:'60000'},
   {bimbel:'Talenta',kelas:'Talenta — Kelas Rutin',hari:5,jamMulai:'16:00',jamSelesai:'17:30',tempat:'Offline',biaya:'100000'},
+  // ===== TAMBAHAN BARU: Kursus Pintar - CPNS (Selasa & Kamis, 15.00, mulai Desember) =====
+  {bimbel:'Kursus Pintar',kelas:'Kursus Pintar — CPNS',hari:2,jamMulai:'15:00',jamSelesai:'16:30',tempat:'Offline',biaya:'150000'},
+  {bimbel:'Kursus Pintar',kelas:'Kursus Pintar — CPNS',hari:4,jamMulai:'15:00',jamSelesai:'16:30',tempat:'Offline',biaya:'150000'},
 ];
 
-const MULAI_RUTIN='2026-11';
+// ==== DIUBAH: mulai Desember (2026-12) ====
+const MULAI_RUTIN='2026-12';
 const AKHIR_RUTIN_DEFAULT='2027-11';
 
 function uid(){return 'j_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)}
@@ -825,6 +829,7 @@ function render(){
 // ---- BULANAN (existing, dirapikan) ----
 function renderBulanan(){
   document.getElementById('tableWrap').style.display='';
+  document.getElementById('tabs').style.display='';
   const monthFiltered = activeBulan
     ? data.filter(r=>getBulanKey(r.tanggal)===activeBulan)
     : data;
